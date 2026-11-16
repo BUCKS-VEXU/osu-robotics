@@ -2,7 +2,7 @@
 
 import './AboutUs.css';
 import SeasonRecord from './SeasonRecord';
-import GoFundMeEmbed from '../common/GoFundMeEmbed';
+import ZeffyEmbed from '../common/ZeffyEmbed';
 import { YouTubeEmbed } from 'react-social-media-embed';
 
 const AboutUs = () => {
@@ -12,25 +12,19 @@ const AboutUs = () => {
         <div className="introText">
           <h2>About BUCKS Robotics</h2>
           <p style={{ padding: '0' }}>
-            BUCKS Robotics represents The Ohio State University in the VEX U Robotics Competition
-            <a
-              href="https://vurc-kb.recf.org/hc/en-us/articles/9831327507095-Welcome-VEX-U-Robotics-Competition-Teams"
-              target="_blank"
-            >
-              {' '}
-              (VURC){' '}
-            </a>
+            BUCKS Robotics represents The Ohio State University in the VEX U Robotics Competition (VURC)
             — a collegiate-level engineering challenge where student teams design, build, and
             program custom robots to compete on a global stage. We are a student-run organization
             dedicated to hands-on innovation, collaboration, and technical excellence in the world
             of competitive robotics.
           </p>
         </div>
-        <GoFundMeEmbed />
+        <ZeffyEmbed />
       </div>
       <div className='season-records'>
         <SeasonRecord season="High Stakes" wins={21} losses={3} />
         <SeasonRecord season="Push Back" wins={15} losses={18} />
+        <SeasonRecord season="Override" wins={0} losses={0} />
       </div>
 
       <h2>Competitive Success</h2>
@@ -42,7 +36,7 @@ const AboutUs = () => {
         Award.
       </p>
       <p>
-        BUCKS ended our season at the VEXU World Championship with an undefeated 9-0 qualification
+        BUCKS ended that season at the VEXU World Championship with an undefeated 9-0 qualification
         run, finishing 2nd in the Technology Division. Our run ended in the semifinals against{' '}
         <a target="_blank" href="https://tntnvex.com/">
           TNTN

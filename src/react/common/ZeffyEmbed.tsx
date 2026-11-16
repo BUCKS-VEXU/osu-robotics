@@ -1,6 +1,7 @@
 /* Noah Klein */
+/* Tyler Ing */
 
-const GoFundMeEmbed = () => {
+const ZeffyEmbed = () => {
   return (
     <div
       style={{
@@ -11,7 +12,7 @@ const GoFundMeEmbed = () => {
       }}
     >
       <iframe
-        src="https://www.gofundme.com/f/fuel-innovation-at-bucks-robotics/widget/medium"
+        src="https://www.zeffy.com/en-US/donation-form/community-funding/widget/medium"
         frameBorder="0"
         width="100%"
         height="100%"
@@ -21,4 +22,4 @@ const GoFundMeEmbed = () => {
   );
 };
 
-export default GoFundMeEmbed;
+export default ZeffyEmbed;

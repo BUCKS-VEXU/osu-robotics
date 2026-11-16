@@ -28,10 +28,6 @@ const Footer = () => {
             {' '}
             <FaLinkedin size={iconSize} />
           </a>
-          <a href="https://www.robotevents.com/teams/VURC/BUCKS" target="_blank">
-            {' '}
-            <img src="assets/logos/recf.png" className="custom-icon" draggable="false" />{' '}
-          </a>
           <a href="https://www.youtube.com/@BUCKSRoboticsVex" target="_blank">
             {' '}
             <FaYoutube size={iconSize} />{' '}

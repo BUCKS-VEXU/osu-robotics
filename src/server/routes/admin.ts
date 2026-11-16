@@ -34,6 +34,10 @@ function requireExec(req: Request, res: Response, next: NextFunction) {
   if (u?.isExec || u?.role === 'admin' || u?.admin === true) return next();
   return res.status(401).json({ error: 'not exec' });
 }
+/* Bypass Auth if needed */
+// function requireExec(_req: Request, _res: Response, next: NextFunction) {
+//   return next();
+// }
 
 // ---------- DTO helpers ----------
 function dtoSession(s: any): SessionDTO {

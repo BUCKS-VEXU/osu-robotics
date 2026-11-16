@@ -4,21 +4,21 @@ import './Sponsors.css';
 
 const Sponsors = () => {
   const sponsors = [
+    // {
+    //   name: ' ',
+    //   logo: ' ',
+    //   href: ' ',
+    // },
     {
       name: 'Polymaker',
       logo: 'assets/sponsors/Polymaker-logo.png',
       href: 'https://polymaker.com/',
     },
-    {
-      name: 'Joseph and Joseph',
-      logo: 'assets/sponsors/joseph-joseph-logo-transparent.png',
-      href: 'https://josephcpas.com/',
-    },
-    {
-      name: 'Digital Sports Solutions',
-      logo: 'assets/sponsors/DSS_CombinationMark_FullColor.svg',
-      href: 'https://www.digitalsportssolutions.com/',
-    },
+    // {
+    //   name: ' ',
+    //   logo: ' ',
+    //   href: ' ',
+    // },
   ];
 
   return (
