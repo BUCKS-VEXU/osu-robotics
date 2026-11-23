@@ -311,6 +311,53 @@ admin.get('/stats/leaderboard', requireAuth, requireExec, async (req, res) => {
   res.json({ from: fromAt.toISOString(), to: toAt.toISOString(), leaderboard: board });
 });
 
+// ---------- Send messages as the bot ----------
+const discordMessageSchema = z.object({
+  message: z.string().trim().min(1).max(2000),
+});
+
+admin.post('/discord-message', requireAuth, requireExec, async (req, res) => {
+  const parsed = discordMessageSchema.safeParse(req.body);
+
+  if (!parsed.success) {
+    return res.status(400).json({
+      ok: false,
+      error: parsed.error.flatten(),
+    });
+  }
+
+  try {
+    const response = await fetch('http://127.0.0.1:3210/send-message', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-bot-secret': process.env.PRESENCE_BOT_SECRETS ?? '',
+      },
+      body: JSON.stringify({
+        message: parsed.data.message,
+      }),
+    });
+
+    if (!response.ok) {
+      const error = await response.text();
+
+      return res.status(502).json({
+        ok: false,
+        error: error || 'Presence Bot rejected the message',
+      });
+    }
+
+    return res.json({ ok: true });
+  } catch (error) {
+    console.error('Failed to contact Presence Bot', error);
+
+    return res.status(502).json({
+      ok: false,
+      error: 'Presence Bot is unavailable',
+    });
+  }
+});
+
 // ---------- Boot-time hydration ----------
 (async () => {
   await ensureAutokickLoaded();

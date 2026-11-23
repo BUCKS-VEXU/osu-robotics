@@ -115,6 +115,46 @@ export default function AdminPanel() {
   const [editOut, setEditOut] = useState<string>(''); // datetime-local
   const [editNotes, setEditNotes] = useState<string>('');
 
+  // Send messages as bot
+  const [discordMessage, setDiscordMessage] = useState('');
+  const [discordSending, setDiscordSending] = useState(false);
+  const [discordStatus, setDiscordStatus] = useState('');
+
+  const sendDiscordMessage = async () => {
+    const message = discordMessage.trim();
+
+    if (!message) return;
+
+    setDiscordSending(true);
+    setDiscordStatus('');
+
+    try {
+      const response = await fetch('/api/admin/discord-message', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        credentials: 'include',
+        body: JSON.stringify({ message }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || 'Failed to send message');
+      }
+
+      setDiscordMessage('');
+      setDiscordStatus('Message sent.');
+    } catch (error) {
+      setDiscordStatus(
+        error instanceof Error ? error.message : 'Failed to send message'
+      );
+    } finally {
+      setDiscordSending(false);
+    }
+  };
+
   // ——— guard + initial load ———
   useEffect(() => {
     (async () => {
@@ -657,6 +697,71 @@ export default function AdminPanel() {
               </Button>
               <Button onClick={() => reloadPast(false)} variant="primary" style={{ width: 'auto' }}>
                 Reload
+              </Button>
+            </div>
+          </div>
+        </section>
+
+        <section className="admin-card admin-card--wide">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div>
+              <h2 className="admin-card__title">Discord Message</h2>
+              <p className="admin-card__muted">
+                Send a message to the BUCKS Discord server as the Presence Bot.
+              </p>
+            </div>
+
+            <div style={{ fontSize: 13, color: '#6b7280' }}>
+              {discordMessage.length}/2000
+            </div>
+          </div>
+
+          <div
+            style={{
+              display: 'grid',
+              gap: 12,
+            }}
+          >
+            <label>
+              <span>Message</span>
+              <textarea
+                value={discordMessage}
+                onChange={(e) => setDiscordMessage(e.target.value)}
+                placeholder="Enter a Discord message..."
+                maxLength={2000}
+                rows={5}
+                style={{
+                  width: '100%',
+                  boxSizing: 'border-box',
+                  resize: 'vertical',
+                }}
+              />
+            </label>
+
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                gap: 12,
+              }}
+            >
+              <div
+                style={{
+                  fontSize: 13,
+                  color: discordStatus === 'Message sent.' ? '#15803d' : '#6b7280',
+                }}
+              >
+                {discordStatus}
+              </div>
+
+              <Button
+                onClick={sendDiscordMessage}
+                variant="primary"
+                disabled={discordSending || !discordMessage.trim()}
+                style={{ width: 'auto' }}
+              >
+                {discordSending ? 'Sending...' : 'Send Message'}
               </Button>
             </div>
           </div>
