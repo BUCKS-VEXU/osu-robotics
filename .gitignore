@@ -24,4 +24,4 @@ dist-ssr
 
 .env
 
-restart.bat
+Start-Server.bat

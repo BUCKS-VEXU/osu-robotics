@@ -8,23 +8,25 @@ import { YouTubeEmbed } from 'react-social-media-embed';
 const AboutUs = () => {
   return (
     <section className="AboutUs">
-      <div className="row">
-        <div className="introText">
-          <h2>About BUCKS Robotics</h2>
-          <p style={{ padding: '0' }}>
-            BUCKS Robotics represents The Ohio State University in the VEX U Robotics Competition (VURC)
-            — a collegiate-level engineering challenge where student teams design, build, and
-            program custom robots to compete on a global stage. We are a student-run organization
-            dedicated to hands-on innovation, collaboration, and technical excellence in the world
-            of competitive robotics.
-          </p>
+      <div className="about-top-layout">
+        <div className="row">
+          <div className="introText">
+            <h2>About BUCKS Robotics</h2>
+            <p style={{ padding: '0' }}>
+              BUCKS Robotics represents The Ohio State University in the VEX U Robotics Competition (VURC)
+              — a collegiate-level engineering challenge where student teams design, build, and
+              program custom robots to compete on a global stage. We are a student-run organization
+              dedicated to hands-on innovation, collaboration, and technical excellence in the world
+              of competitive robotics.
+            </p>
+          </div>
+          <ZeffyEmbed />
         </div>
-        <ZeffyEmbed />
-      </div>
-      <div className='season-records'>
-        <SeasonRecord season="High Stakes" wins={21} losses={3} />
-        <SeasonRecord season="Push Back" wins={15} losses={18} />
-        <SeasonRecord season="Override" wins={0} losses={0} />
+        <div className='season-records'>
+          <SeasonRecord season="High Stakes" wins={21} losses={3} />
+          <SeasonRecord season="Push Back" wins={15} losses={18} />
+          <SeasonRecord season="Override" wins={0} losses={0} />
+        </div>
       </div>
 
       <h2>Competitive Success</h2>
