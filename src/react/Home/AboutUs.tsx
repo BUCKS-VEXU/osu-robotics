@@ -52,17 +52,6 @@ const AboutUs = () => {
         Though our run ended in the semifinals, we're proud of our growth, teamwork, and
         accomplishments. We are excited for what comes next for BUCKS.
       </p>
-
-      <h2>Worlds Recap!</h2>
-      <div className="video-wrapper">
-        <YouTubeEmbed
-          url="https://www.youtube.com/embed/YreDxcPKVq4?si=SVTML77ccOCmk1E0"
-          width="100%"
-          height="100%"
-          className="youtube-iframe"
-          title="BUCKS Robotics 2023-2024 Season Recap"
-        />
-      </div>
     </section>
   );
 };
